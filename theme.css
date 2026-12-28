@@ -792,8 +792,11 @@ mark[data-highlight] {
 
 .checkbox-container {
   /* Style through the core toggle variables so the thumb geometry
-     (derived from --toggle-width) stays in sync. Obsidian 1.16.2+. */
-  --toggle-background: var(--background-primary-alt);
+     (derived from --toggle-width) stays in sync. Obsidian 1.16.2+.
+     The off-state track sits one step below the #44475a settings-row
+     card (the core's --setting-items-background) so the pill stays
+     visible on it. */
+  --toggle-background: var(--background-primary);
   --toggle-width: 42px;
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.15);
 }
@@ -806,10 +809,9 @@ mark[data-highlight] {
 }
 
 .checkbox-container.is-disabled {
-  /* Solid dark track, one step below the #44475a settings-row card so the
-     pill stays visible; cancels the core's 50% dimming so the light knob
-     stays crisp instead of turning grey. */
-  --toggle-background: var(--background-primary);
+  /* Track color comes from the base rule above; this only cancels the
+     core's 50% dimming so the light knob stays crisp instead of
+     turning grey. */
   opacity: 1;
 }
 
