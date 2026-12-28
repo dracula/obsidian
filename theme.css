@@ -799,6 +799,9 @@ mark[data-highlight] {
 }
 
 .checkbox-container.is-enabled {
+  /* Dark knob on the green track; the disabled knob stays light so it
+     remains visible against the gray track. */
+  --toggle-thumb-color: var(--background-primary-alt);
   background-color: var(--interactive-accent);
 }
 
