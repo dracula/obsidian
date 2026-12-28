@@ -805,6 +805,14 @@ mark[data-highlight] {
   background-color: var(--interactive-accent);
 }
 
+.checkbox-container.is-disabled {
+  /* Solid dark track, one step below the #44475a settings-row card so the
+     pill stays visible; cancels the core's 50% dimming so the light knob
+     stays crisp instead of turning grey. */
+  --toggle-background: var(--background-primary);
+  opacity: 1;
+}
+
 
 .cm-formatting
 /* This is the color of header hashtags. Don't change. */
