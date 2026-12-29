@@ -564,13 +564,18 @@ button.mod-cta {
 
 /* editor */
 
-.cm-s-obsidian {
+/* The 8%/4% editor margins must not reach the per-cell CodeMirror roots
+   inside live-preview tables (they also carry .cm-s-obsidian): percentage
+   padding there overflows each cell, producing a per-cell horizontal
+   scrollbar and blank padding inside cells (fix #58). */
+
+.cm-s-obsidian:not(.cm-table-widget .cm-s-obsidian) {
   color: var(--text-normal);
   padding-left: 8% !important;
   padding-right: 4% !important;
 }
 
-.mod-single-child .cm-s-obsidian {
+.mod-single-child .cm-s-obsidian:not(.cm-table-widget .cm-s-obsidian) {
   color: var(--text-normal);
   padding-left: 8% !important;
   padding-right: 4% !important;
