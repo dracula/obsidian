@@ -1,4 +1,4 @@
-# Dracula for [Obsidian](http://obsidian.md)
+# Dracula Official
 
 > A dark theme for [Obsidian](http://obsidian.md).
 
