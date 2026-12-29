@@ -57,6 +57,13 @@
   --background-secondary: #20212B;
   --background-secondary-alt: #282a36;
 
+  /* Translucent windows (macOS) paint the title bar, ribbon, and sidebars
+     from --workspace-background-translucent. Obsidian's default is a 60%
+     black mix, which leaves that chrome unthemed while the editor still
+     uses --background-primary (fix #53). Keep the native 60% opacity and
+     tint it with Dracula's secondary background, matching opaque chrome. */
+  --workspace-background-translucent: color-mix(in srgb, var(--background-secondary) 60%, transparent);
+
   /* Table colors via Obsidian 1.9+ core variables (fix #58: styling td/th
      directly with !important clashes with the live-preview table widget,
      whose cell geometry is measured by Obsidian itself) */
@@ -99,7 +106,8 @@
   --accent-h: 135;
   --accent-s: 94%;
   --accent-l: 65%;
-  --titlebar-background-focused: var(--titlebar-background);
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
 
   /* Dracula Code view*/
   --code-normal: #F8F8F2;
