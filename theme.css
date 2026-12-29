@@ -103,6 +103,16 @@
   --interactive-accent: #50fa7b;
   --blockquote-border: #b294bb;
   --interactive-accent-rgb: #f1fa8c;
+  /* Graph view: yellow link lines (replaces the CM5-era stroke rule that no
+     longer matches anything), and Dracula purple attachment nodes: Obsidian
+     paints them from --color-yellow, so image and PDF nodes look like
+     randomly yellow notes. */
+  --graph-line: var(--interactive-accent-rgb);
+  --graph-node-attachment: #bd93f9;
+  --blockquote-color: var(--interactive-accent);
+  --code-inline-background: var(--background-primary-alt);
+  --link-external-color: var(--text-link);
+  --link-external-color-hover: var(--text-link);
   --accent-h: 135;
   --accent-s: 94%;
   --accent-l: 65%;
@@ -127,17 +137,7 @@
 
 /* url's */
 
-/* editor */
-
-.cm-url {
-  color: var(--text-link) !important;
-}
-
-/* preview */
-
-.external-link {
-  color: var(--text-link) !important;
-}
+/* editor and preview link colours come from --link-external-color above */
 
 
 /* make external links italics to differentiate */
@@ -219,17 +219,15 @@ hr {
 
 /* GRAPH VIEW */
 
-#graph-view-canvas .links {
-  stroke: var(--interactive-accent-rgb) !important;
-}
+/* link colour is driven by --graph-line (mapped in the :root block) */
 
 /* CODEBLOCKS */
 
 
 /* code blocks in preview */
 
-pre code {
-  padding: 5px !important;
+.markdown-rendered pre code, pre code {
+  padding: 5px;
   color: var(--dracula-foreground);
   line-height: normal;
   display: block;
@@ -243,18 +241,12 @@ pre code {
 /* in-line code for editor and preview and code block for editor*/
 
 .cm-inline-code {
-  background-color: var(--background-primary-alt) !important;
-  color: var(--dracula-foreground) !important;
   bottom: 0px;
 }
 
 /* Code Appearance */
 
 /* Editing view */
-
-.CodeMirror-code span.cm-inline-code {
-  color: var(--markup-code) !important;
-}
 
 .cm-hmd-codeblock {
   color: var(--dracula-foreground);
@@ -325,8 +317,11 @@ code {
 
 /* Editor CodeBlock TEXT Appearance - */
 
-.cm-s-obsidian pre.HyperMD-codeblock {
-  color: var(--markup-code) !important;
+.cm-s-obsidian pre.HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
+.cm-s-obsidian .HyperMD-codeblock-begin,
+.cm-s-obsidian .HyperMD-codeblock-end {
+  color: var(--markup-code);
 }
 
 /* borders */
@@ -365,14 +360,12 @@ code {
 /* editor */
 
 .cm-quote {
-  color: var(--interactive-accent) !important;
   font-style: italic;
 }
 
 /* preview */
 
 blockquote {
-  color: var(--interactive-accent) !important;
   font-style: italic;
   border-color: var(--blockquote-border);
 }
@@ -407,7 +400,7 @@ img:not(.highlight-swatch) {
 
 .view-action:hover,
 .view-action.is-active {
-  color: var(--text-normal) !important;
+  color: var(--text-normal);
 }
 
 .status-bar {
@@ -423,12 +416,14 @@ img:not(.highlight-swatch) {
 }
 
 .workspace-tab-header {
-  color: var(--text-muted) !important;
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-focused: var(--text-muted);
   text-decoration: none;
 }
 
 .workspace-tab-header:hover {
-  color: var(--text-normal) !important;
+  --tab-text-color: var(--text-normal);
+  --tab-text-color-focused: var(--text-normal);
 }
 
 button.mod-cta {
@@ -451,11 +446,11 @@ button.mod-cta {
 /* icons at top of panes*/
 
 .file-view-actions a {
-  color: var(--text-muted) !important;
+  color: var(--text-muted);
 }
 
 .file-view-actions a:hover {
-  color: var(--text-muted) !important;
+  color: var(--text-muted);
 }
 
 /* html tags in editor */
@@ -468,7 +463,7 @@ button.mod-cta {
 .side-dock-ribbon-action {} */
 
 .side-dock-ribbon-tab.is-active {
-  color: var(--interactive-accent) !important;
+  color: var(--interactive-accent);
 }
 
 .side-dock-ribbon-tab.is-active .side-dock-ribbon-tab-inner:hover {
@@ -490,7 +485,7 @@ button.mod-cta {
 }
 
 .nav-folder-title:hover {
-  color: var(--text-normal) !important;
+  color: var(--text-normal);
 }
 
 .nav-action-button.is-active {
@@ -498,7 +493,7 @@ button.mod-cta {
 }
 
 .search-result-file-title {
-  color: var(--text-a) !important;
+  color: var(--text-a);
   background-color: var(--background-secondary);
 }
 
@@ -652,8 +647,8 @@ a.tag {
 
 /* editor */
 
-.cm-hashtag {
-  color: var(--text-tag) !important;
+.cm-s-obsidian span.cm-hashtag {
+  color: var(--text-tag);
 }
 
 /* BOLD */
@@ -709,15 +704,15 @@ em {
 
 /* preview */
 
-mark:not([data-highlight]) {
-  color: var(--background-primary) !important;
+.markdown-rendered mark:not([data-highlight]) {
+  color: var(--background-primary);
   background-color: var(--highlight-background);
   padding-top: 1px;
   padding-bottom: 1px;
 }
 
-mark[data-highlight] {
-  color: var(--background-primary) !important;
+.markdown-rendered mark[data-highlight] {
+  color: var(--background-primary);
 }
 
 /* editor */
@@ -741,22 +736,15 @@ mark[data-highlight] {
 /* COLLAPSED RIBBONS */
 
 .workspace-ribbon.is-collapsed {
-  background-color: var(--background-secondary-alt) !important;
-}
-
-.workspace-ribbon.mod-right.is-collapsed {
-  background-color: var(--background-secondary-alt) !important;
-}
-
-.workspace-ribbon.mod-left.is-collapsed {
-  background-color: var(--background-secondary-alt) !important;
+  --ribbon-background-collapsed: var(--background-secondary-alt);
+  background-color: var(--background-secondary-alt);
 }
 
 /* POPUP NOTIFICATION*/
 
 .notice {
-  color: var(--text-normal);
-  background-color: var(--blockquote-border) !important;
+  --notice-color: var(--text-normal);
+  --notice-background: var(--blockquote-border);
 }
 
 /* UL, OL, BULLETS, CHECKBOXES & FOLDING ARROWS */
@@ -765,7 +753,7 @@ mark[data-highlight] {
 
 .markdown-preview-view .task-list-item-checkbox {
   -webkit-appearance: none;
-  top: 1.3px !important;
+  top: 1.3px;
   right: 5px;
   box-sizing: border-box;
   border: 1px solid var(--accent-2);
