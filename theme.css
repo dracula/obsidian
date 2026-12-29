@@ -886,10 +886,6 @@ ol {
   color: var(--interactive-accent)!important;
 }
 
-.is-selected {
-  background-color: var(--blockquote-border)!important;
-}
-
 @media print { 
   @page {
     margin: 0mm 0mm 0mm 0mm;
