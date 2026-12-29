@@ -492,12 +492,17 @@ button.mod-cta {
   background-color: var(--background-secondary-alt);
 }
 
-.search-result-file-title {
+/* Obsidian colours an expanded result title from --nav-item-color-active,
+   which also drives unrelated nav items, so mirror its selector here instead
+   of reaching for !important. */
+.search-result-file-title,
+.search-result:not(.is-collapsed) .search-result-file-title {
   color: var(--text-a);
   background-color: var(--background-secondary);
 }
 
-.is-translucent .search-result-file-title {
+.is-translucent .search-result-file-title,
+.is-translucent .search-result:not(.is-collapsed) .search-result-file-title {
   background-color: transparent;
 }
 
