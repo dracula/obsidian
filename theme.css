@@ -754,34 +754,11 @@ em {
 
 /* UL, OL, BULLETS, CHECKBOXES & FOLDING ARROWS */
 
-/* task lists */
-
-.markdown-preview-view .task-list-item-checkbox {
-  -webkit-appearance: none;
-  top: 1.3px;
-  right: 5px;
-  box-sizing: border-box;
-  border: 1px solid var(--accent-2);
-  position: relative;
-  width: 1.25em;
-  height: 1.25em;
-  margin: 0;
-  box-shadow: 0 0 0.1em var(--interactive-accent);
-}
-
-.markdown-preview-view .task-list-item-checkbox:checked::before {
-  content: "✓";
-  position: absolute;
-  color: var(--interactive-accent);
-  line-height: 1.25em;
-  width: 1.2em;
-  text-align: center;
-  text-shadow: 0 0 0.5em var(--accent-2);
-}
-
-.markdown-preview-view .task-list-item-checkbox {
-  top: 0px;
-}
+/* task lists: Obsidian draws the checkbox itself (appearance reset, green
+   fill, --checkbox-marker-color tick, --checkbox-size geometry), and the old
+   reading-view overrides only resized it, added a green glow and a second,
+   off-centre checkmark tick whose var(--accent-2) glow never resolved.
+   Keeping core's rendering makes the reading view match the editor. */
 
 .checkbox-container {
   /* Style through the core toggle variables so the thumb geometry
@@ -839,32 +816,10 @@ em {
   content: "\25BC";
 }
 
-/* Bullet Point Relationship Lines */
-
-.cm-hmd-list-indent .cm-tab,
-ul ul {
-  position: relative;
-}
-
-.cm-hmd-list-indent .cm-tab::before,
-ul ul::before {
-  content: "";
-  border-left: 1px solid;
-  color: #92CDD6;
-  position: absolute;
-}
-
-.cm-hmd-list-indent .cm-tab::before {
-  left: 0;
-  top: -5px;
-  bottom: -4px;
-}
-
-ul ul::before {
-  left: 0px;
-  top: 0;
-  bottom: 0;
-}
+/* List indentation guides are painted by core from --indentation-guide-color
+   (12% of --mono-100) in both the editor and the reading view. The cyan rules
+   that used to live here only ever hit the reading view, because .cm-hmd-list-indent
+   is a CodeMirror 5 class that no longer exists, so the two views disagreed. */
 
 /* ul, li & ol colors in editor */
 
